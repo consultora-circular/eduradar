@@ -1,6 +1,6 @@
 # eduradar.cl · prototipo en Ghost
 
-Ghost 6 local en Docker, con el tema `eduradar` y las rutas de la arquitectura. Sirve para desarrollar el sitio en tu Mac y mostrarlo antes de contratar Magic Pages.
+Ghost 6 local en Docker, con el tema `eduradar` y las rutas de la arquitectura. 
 
 ## Contenido
 
