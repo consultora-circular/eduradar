@@ -15,7 +15,7 @@ Ghost 6 local en Docker, con el tema `eduradar` y las rutas de la arquitectura. 
 
 El tema pasa `gscan`, el validador oficial, sin errores para Ghost 6.x.
 
-## 1. Levantar Ghost en tu Mac
+## 1. Levantar Ghost en Mac
 
 Requiere Docker Desktop.
 
@@ -53,25 +53,17 @@ Tags internos (empiezan con `#`, no se muestran): `#destacado` lleva el post a l
 
 ## 4. Mostrar el prototipo
 
-**Para una reunión puntual: túnel desde tu Mac.** Funciona solo mientras tu Mac está encendido y el comando corriendo.
+**Para una reunión puntual: túnel desde  Mac.** Funciona solo mientras el Mac está encendido y el comando corriendo.
 
 ```bash
 brew install cloudflared
 cloudflared tunnel --url http://localhost:2368
 ```
 
-Copia la URL `https://….trycloudflare.com` que entrega, ponla en `.env` como `GHOST_URL` y ejecuta `docker compose up -d` otra vez. Ghost necesita conocer su URL pública; si no, los enlaces apuntan a `localhost`. La URL cambia cada vez que abres el túnel.
+Copia la URL `https://….trycloudflare.com` que entrega,  en `.env` como `GHOST_URL` y ejecuta `docker compose up -d` otra vez. Ghost necesita conocer su URL pública; si no, los enlaces apuntan a `localhost`. La URL cambia cada vez que abres el túnel.
 
-**Para que Daniel lo revise cuando quiera: un Ghost en línea barato.**
-PikaPods ofrece Ghost desde USD 3,30 al mes, con cobro por hora. En ese Ghost:
 
-1. Sube `eduradar-theme.zip` (Settings → Design → Change theme → Upload).
-2. Crea los tags (paso 2) y sube `routes.yaml`.
-3. Importa el contenido desde tu local: en tu Ghost local, Settings → Import/Export → Export; en el otro, Import.
-
-Las imágenes no viajan en el JSON exportado: súbelas de nuevo o usa imágenes de ejemplo en el prototipo.
-
-**Al final: prueba de 14 días de Magic Pages** con los mismos tres pasos, para confirmar que acepta `routes.yaml` antes de contratar.
+**Magic Pages** con los mismos tres pasos, para confirmar que acepta `routes.yaml` antes de contratar.
 
 ## 5. Pasar a producción
 
