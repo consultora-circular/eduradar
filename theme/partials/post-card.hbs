@@ -1,0 +1,9 @@
+{{!-- Tarjeta de post: antetítulo, titular, bajada y una línea con autor y minutos de lectura --}}
+<article class="post-card {{post_class}}">
+    {{#primary_tag}}<span class="kicker">{{name}}</span>{{/primary_tag}}
+    <h3><a href="{{url}}">{{title}}</a></h3>
+    {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+    <footer class="meta">
+        {{#primary_author}}<span>{{name}}</span> · {{/primary_author}}<time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time> · <span>{{reading_time minute="1 min" minutes="% min"}}</span>
+    </footer>
+</article>

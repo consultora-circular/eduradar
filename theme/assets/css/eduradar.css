@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Eduradar · capa propia sobre Pico CSS v2
+   1. Tokens: los valores de la marca. Cambiar aquí cuando exista el manual.
+   2. Pico: se alimenta de los tokens a través de sus variables --pico-*.
+   3. Componentes de Eduradar.
+   4. Tarjetas del editor de Ghost (requeridas por el validador de temas).
+   ========================================================================== */
+
+/* 1. Tokens ------------------------------------------------------------- */
+:root {
+    --ed-azul: #1f5eff;          /* azul de la propuesta: color de acción */
+    --ed-azul-hover: #1748cc;
+    --ed-azul-suave: #eef3ff;    /* fondos de bloques destacados */
+    --ed-tinta: #1d1d1f;
+    --ed-gris: #5f6068;
+    --ed-linea: #e3e4ea;
+    --ed-aviso: #fff4d6;         /* contenido patrocinado */
+
+    --ed-fuente-texto: var(--gh-font-body, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+    --ed-fuente-titulo: var(--gh-font-heading, Georgia, "Times New Roman", serif);
+
+    --ed-ancho-texto: 38rem;     /* columna de lectura: 65 a 70 caracteres a 19 px */
+    --ed-radio: 0.5rem;
+
+    /* Escala de espacios (base 8 px) */
+    --ed-e1: 0.5rem;   /* 8 */
+    --ed-e2: 1rem;     /* 16 */
+    --ed-e3: 1.5rem;   /* 24 */
+    --ed-e4: 2rem;     /* 32 */
+    --ed-e6: 3rem;     /* 48 */
+    --ed-e8: 4rem;     /* 64 */
+    --ed-e12: 6rem;    /* 96 */
+
+    /* Escala tipográfica */
+    --ed-t-portada: clamp(2.25rem, 4.5vw, 3.5rem);
+    --ed-t-articulo: clamp(2rem, 4vw, 3rem);
+    --ed-t-tarjeta: 1.3rem;
+    --ed-t-bajada: 1.3rem;
+    --ed-t-cuerpo: 1.1875rem;   /* 19 px */
+    --ed-t-meta: 0.875rem;
+    --ed-t-etiqueta: 0.75rem;
+}
+
+/* 2. Pico alimentado con los tokens -------------------------------------- */
+:root:not([data-theme=dark]),
+[data-theme=light] {
+    --pico-font-family: var(--ed-fuente-texto);
+    --pico-color: var(--ed-tinta);
+    --pico-muted-color: var(--ed-gris);
+    --pico-muted-border-color: var(--ed-linea);
+    --pico-primary: var(--ed-azul);
+    --pico-primary-background: var(--ed-azul);
+    --pico-primary-border: var(--ed-azul);
+    --pico-primary-underline: rgba(31, 94, 255, 0.4);
+    --pico-primary-hover: var(--ed-azul-hover);
+    --pico-primary-hover-background: var(--ed-azul-hover);
+    --pico-primary-hover-border: var(--ed-azul-hover);
+    --pico-primary-focus: rgba(31, 94, 255, 0.3);
+    --pico-border-radius: var(--ed-radio);
+    --pico-card-box-shadow: none;
+    --pico-card-background-color: transparent;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--ed-fuente-titulo);
+    font-weight: 400;
+    --pico-font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+/* 3. Componentes de Eduradar -------------------------------------------- */
+
+/* Cabecera y pie */
+.site-header { border-bottom: 1px solid var(--ed-linea); }
+.site-logo { font-weight: 700; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.01em; }
+.site-footer { border-top: 1px solid var(--ed-linea); margin-top: var(--ed-e12); }
+.site-footer a,
+.site-footer small { color: var(--ed-gris); }
+
+/* Textos de apoyo */
+.lead { font-size: var(--ed-t-bajada); line-height: 1.5; color: var(--ed-gris); max-width: 44rem; }
+.muted { color: var(--ed-gris); font-size: var(--ed-t-meta); }
+.meta { color: var(--ed-gris); font-size: var(--ed-t-meta); margin: 0; }
+.meta a { color: inherit; }
+.narrow { max-width: var(--ed-ancho-texto); margin-inline: auto; }
+
+/* Antetítulo: producto o tema sobre un título */
+.kicker {
+    display: inline-block;
+    margin-bottom: var(--ed-e1);
+    color: var(--ed-azul);
+    font-size: var(--ed-t-etiqueta);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* Título de sección: pequeño, en mayúsculas, con filete */
+.section-title {
+    font-family: var(--ed-fuente-texto);
+    font-size: var(--ed-t-etiqueta);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ed-tinta);
+    border-top: 2px solid var(--ed-tinta);
+    padding-top: var(--ed-e2);
+    margin-bottom: var(--ed-e3);
+}
+
+/* Portada */
+.hero { padding-block: var(--ed-e8) var(--ed-e4); }
+.hero h1 { font-size: var(--ed-t-portada); line-height: 1.1; margin-bottom: var(--ed-e3); max-width: 52rem; }
+.hero .lead { margin-bottom: var(--ed-e2); }
+.hero-link { color: inherit; text-decoration: none; display: block; }
+.hero-link:hover h1 { color: var(--ed-azul); }
+.block { margin-block: var(--ed-e8); }
+.topics { display: flex; flex-wrap: wrap; gap: var(--ed-e1) var(--ed-e2); padding: 0; margin: 0; }
+.topics li { list-style: none; margin: 0; }
+.topics a { display: block; border: 1px solid var(--ed-linea); border-radius: 999px; padding: 0.35rem 1rem; text-decoration: none; color: var(--ed-tinta); }
+.topics a:hover { border-color: var(--ed-azul); color: var(--ed-azul); }
+
+/* Bloque de suscripción */
+.subscribe { background: var(--ed-azul-suave); border-radius: var(--ed-radio); padding: var(--ed-e6) var(--ed-e4); margin-block: var(--ed-e4) var(--ed-e8); }
+.subscribe hgroup { margin-bottom: var(--ed-e3); }
+.subscribe h2 { font-size: 1.75rem; margin-bottom: var(--ed-e1); }
+.form-msg { display: none; }
+form.success .form-success,
+form.error .form-error { display: block; }
+
+/* Grilla de tarjetas: sin cajas, separadas por filete superior */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--ed-e4) var(--ed-e4); margin: 0; }
+.post-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--ed-e2) 0 0;
+    border: 0;
+    border-top: 1px solid var(--ed-linea);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.post-card h3 { font-size: var(--ed-t-tarjeta); line-height: 1.25; margin-block: 0 var(--ed-e1); }
+.post-card h3 a { color: inherit; text-decoration: none; }
+.post-card h3 a:hover { color: var(--ed-azul); }
+.post-card p { color: var(--ed-gris); font-size: 1rem; line-height: 1.5; margin-bottom: var(--ed-e2); }
+.post-card .meta { margin-top: auto; padding: 0; background: none; border: 0; }
+
+/* Archivo del newsletter */
+.list { padding: 0; }
+.list li { list-style: none; display: grid; grid-template-columns: 8rem 1fr; gap: var(--ed-e2); padding-block: var(--ed-e2); border-bottom: 1px solid var(--ed-linea); }
+
+/* Eduradar ABC */
+.abc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--ed-e2); margin-block: var(--ed-e4); }
+.abc-letter { border-top: 1px solid var(--ed-linea); padding: var(--ed-e2) 0; color: var(--ed-tinta); text-decoration: none; }
+.abc-letter:hover { border-color: var(--ed-azul); }
+.abc-initial { display: block; font-size: 0; line-height: 0; height: 3.4rem; overflow: hidden; }
+.abc-initial::first-letter { font-family: var(--ed-fuente-titulo); font-size: 3rem; line-height: 1.1; color: var(--ed-azul); }
+.abc-title { font-size: 0.95rem; color: var(--ed-gris); }
+
+/* Artículo, edición y páginas: sin estilo de tarjeta de Pico */
+article.article { background: none; box-shadow: none; padding: 0; }
+article.article > .article-header {
+    background: none;
+    padding-inline: 0;
+    padding-block: var(--ed-e8) var(--ed-e4);
+    margin: 0 auto var(--ed-e6);
+    border-bottom: 1px solid var(--ed-linea);
+    border-radius: 0;
+}
+.article-header h1 { font-size: var(--ed-t-articulo); line-height: 1.12; margin-bottom: var(--ed-e3); }
+.article-header .lead { margin-bottom: var(--ed-e3); }
+.sponsored { display: inline-block; background: var(--ed-aviso); border-radius: 0.25rem; padding: 0.2rem 0.6rem; font-size: var(--ed-t-meta); margin-top: var(--ed-e2); }
+.gh-content { font-size: var(--ed-t-cuerpo); line-height: 1.65; }
+.gh-content h2 { font-size: 1.6rem; margin-top: var(--ed-e6); margin-bottom: var(--ed-e2); }
+.gh-content h3 { font-size: 1.3rem; margin-top: var(--ed-e4); }
+.gh-content p, .gh-content ul, .gh-content ol { margin-bottom: var(--ed-e3); }
+.gh-content blockquote { border-left: 3px solid var(--ed-azul); padding-left: var(--ed-e3); font-family: var(--ed-fuente-titulo); font-size: 1.35rem; color: var(--ed-tinta); }
+
+/* Paginación de Ghost */
+.pagination { display: flex; justify-content: space-between; margin-block: var(--ed-e4); color: var(--ed-gris); }
+
+/* Móvil: el menú baja a una segunda línea con desplazamiento horizontal,
+   el formulario se apila y el pie se ordena en columnas */
+@media (max-width: 767px) {
+    .site-header nav { flex-wrap: wrap; }
+    .site-header nav > ul.nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        margin-inline: 0;
+    }
+    .site-header nav > ul.nav li:first-child { padding-inline-start: 0; }
+    .hero { padding-block: var(--ed-e6) var(--ed-e3); }
+    .subscribe { padding: var(--ed-e4) var(--ed-e3); }
+    .subscribe fieldset[role=group] { flex-direction: column; }
+    .subscribe fieldset[role=group] > * { border-radius: var(--ed-radio) !important; margin-block-end: var(--ed-e1); }
+    .site-footer nav { flex-direction: column; align-items: flex-start; }
+    .site-footer nav ul { flex-wrap: wrap; }
+    .list li { grid-template-columns: 1fr; gap: 0.25rem; }
+    article.article > .article-header { padding-block: var(--ed-e6) var(--ed-e3); }
+}
+
+/* 4. Tarjetas del editor de Ghost ---------------------------------------- */
+.kg-width-wide { position: relative; width: 85vw; min-width: 100%; margin-left: calc(50% - 50vw); transform: translateX(calc(50vw - 50%)); }
+.kg-width-full { position: relative; width: 100vw; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; }
+.kg-image { margin-inline: auto; }

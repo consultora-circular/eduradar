@@ -1,0 +1,18 @@
+{{!< default}}
+{{!-- Archivo del newsletter: /newsletter/ --}}
+<div>
+    {{#tag}}
+        <h1>{{name}}</h1>
+        {{#if description}}<p class="lead">{{description}}</p>{{/if}}
+    {{/tag}}
+    {{> subscribe}}
+    <ol class="list">
+        {{#foreach posts}}
+            <li>
+                <time class="muted" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+                <a href="{{url}}">{{title}}</a>
+            </li>
+        {{/foreach}}
+    </ol>
+    {{pagination}}
+</div>

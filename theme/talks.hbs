@@ -1,0 +1,12 @@
+{{!< default}}
+{{!-- Eduradar Talks: /talks/. El registro (Luma u otro) va embebido en cada post --}}
+<div>
+    {{#tag}}
+        <h1>{{name}}</h1>
+        {{#if description}}<p class="lead">{{description}}</p>{{/if}}
+    {{/tag}}
+    <div class="cards">
+        {{#foreach posts}}{{> post-card}}{{/foreach}}
+    </div>
+    {{pagination}}
+</div>

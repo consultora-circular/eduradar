@@ -1,0 +1,18 @@
+{{!< default}}
+{{!-- Eduradar ABC: /abc/. Grilla A a Z ordenada por título ("A de agentes de IA", "C de ciberseguridad"...) --}}
+<div>
+    {{#tag}}
+        <h1>{{name}}</h1>
+        {{#if description}}<p class="lead">{{description}}</p>{{/if}}
+    {{/tag}}
+    {{#get "posts" filter="primary_tag:abc" order="title asc" limit="30"}}
+        <div class="abc-grid">
+            {{#foreach posts}}
+                <a class="abc-letter" href="{{url}}">
+                    <span class="abc-initial" aria-hidden="true">{{title}}</span>
+                    <span class="abc-title">{{title}}</span>
+                </a>
+            {{/foreach}}
+        </div>
+    {{/get}}
+</div>

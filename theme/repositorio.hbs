@@ -1,0 +1,13 @@
+{{!< default}}
+{{!-- Repositorio: /repositorio/. Cada recurso es un post con tag primario "repositorio" y un tag de tipo (informe, guia, grabacion) --}}
+<div>
+    {{#tag}}
+        <h1>{{name}}</h1>
+        {{#if description}}<p class="lead">{{description}}</p>{{/if}}
+    {{/tag}}
+    <button class="outline" data-ghost-search>Buscar en el repositorio</button>
+    <div class="cards">
+        {{#foreach posts}}{{> post-card}}{{/foreach}}
+    </div>
+    {{pagination}}
+</div>

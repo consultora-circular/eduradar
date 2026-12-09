@@ -1,0 +1,47 @@
+{{!< default}}
+{{!-- Portada. Ruta "/" definida en routes.yaml --}}
+<div>
+    <section class="hero">
+        {{#get "posts" filter="primary_tag:edicion" limit="1" include="tags"}}
+            {{#if posts}}
+                {{#foreach posts}}
+                    <a class="hero-link" href="{{url}}">
+                        <span class="kicker">Última edición</span>
+                        <h1>{{title}}</h1>
+                        {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+                        <p class="meta">{{date format="D MMMM YYYY"}} · {{reading_time minute="1 min de lectura" minutes="% min de lectura"}}</p>
+                    </a>
+                {{/foreach}}
+            {{else}}
+                <span class="kicker">Newsletter</span>
+                <h1>{{@site.title}}</h1>
+                <p class="lead">{{@site.description}}</p>
+                <p class="meta">La primera edición sale pronto.</p>
+            {{/if}}
+        {{/get}}
+    </section>
+
+    {{> subscribe}}
+
+    {{#get "posts" filter="tag:hash-destacado" limit="6" include="tags"}}
+        {{#if posts}}
+        <section class="block">
+            <h2 class="section-title">Destacados</h2>
+            <div class="cards">
+                {{#foreach posts}}{{> post-card}}{{/foreach}}
+            </div>
+        </section>
+        {{/if}}
+    {{/get}}
+
+    {{#get "tags" filter="visibility:public+slug:-[edicion,abc,repositorio,talks]" limit="5"}}
+        {{#if tags}}
+        <section class="block">
+            <h2 class="section-title">Temas</h2>
+            <ul class="topics">
+                {{#foreach tags}}<li><a href="{{url}}">{{name}}</a></li>{{/foreach}}
+            </ul>
+        </section>
+        {{/if}}
+    {{/get}}
+</div>

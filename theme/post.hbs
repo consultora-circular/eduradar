@@ -1,0 +1,19 @@
+{{!< default}}
+{{#post}}
+<article class="article {{post_class}}">
+    <header class="article-header narrow">
+        {{#primary_tag}}<a class="kicker" href="{{url}}">{{name}}</a>{{/primary_tag}}
+        <h1>{{title}}</h1>
+        {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+        <p class="meta">{{#primary_author}}<a href="{{url}}">{{name}}</a> · {{/primary_author}}{{date format="D MMMM YYYY"}} · {{reading_time minute="1 min de lectura" minutes="% min de lectura"}}</p>
+        {{#has tag="#patrocinado"}}<p class="sponsored">Contenido patrocinado</p>{{/has}}
+    </header>
+    <div class="gh-content narrow">
+        {{content}}
+    </div>
+    {{#if comments}}
+        <div class="narrow">{{comments}}</div>
+    {{/if}}
+</article>
+{{/post}}
+<div class="narrow">{{> subscribe}}</div>

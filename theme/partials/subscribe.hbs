@@ -1,0 +1,19 @@
+{{!-- Formulario de suscripción. Las etiquetas (labels) quedan en el miembro para segmentar después. --}}
+{{#unless @member}}
+<section class="subscribe">
+    <hgroup>
+        <h2>Lo importante de la semana, en cinco minutos</h2>
+        <p>Tecnología y transformación digital en educación superior, cada semana en tu correo.</p>
+    </hgroup>
+    <form data-members-form="signup">
+        <fieldset role="group">
+            <input data-members-name type="text" placeholder="Nombre" aria-label="Nombre" required>
+            <input data-members-email type="email" placeholder="Correo" aria-label="Correo" required>
+            <input data-members-label type="hidden" value="origen-sitio">
+            <button type="submit">Suscribirme</button>
+        </fieldset>
+        <small class="form-msg form-success">Revisa tu correo para confirmar.</small>
+        <small class="form-msg form-error">No pudimos registrarte. Intenta de nuevo.</small>
+    </form>
+</section>
+{{/unless}}

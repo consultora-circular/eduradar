@@ -1,0 +1,24 @@
+{
+  "name": "eduradar",
+  "description": "Tema de Ghost para eduradar.cl (prototipo)",
+  "version": "0.2.0",
+  "license": "UNLICENSED",
+  "author": {
+    "name": "Eduradar",
+    "email": "daniel@eduradar.cl"
+  },
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "keywords": ["ghost-theme"],
+  "config": {
+    "posts_per_page": 12,
+    "card_assets": true,
+    "image_sizes": {
+      "s": { "width": 400 },
+      "m": { "width": 800 },
+      "l": { "width": 1200 }
+    },
+    "custom": {}
+  }
+}

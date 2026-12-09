@@ -1,0 +1,13 @@
+{{!< default}}
+{{!-- Páginas de tema: /tema/ia/, /tema/datos/... reúnen ediciones, letras del ABC, recursos y charlas --}}
+<div>
+    {{#tag}}
+        <span class="kicker">Tema</span>
+        <h1>{{name}}</h1>
+        {{#if description}}<p class="lead">{{description}}</p>{{/if}}
+    {{/tag}}
+    <div class="cards">
+        {{#foreach posts}}{{> post-card}}{{/foreach}}
+    </div>
+    {{pagination}}
+</div>

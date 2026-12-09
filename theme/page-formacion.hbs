@@ -1,0 +1,14 @@
+{{!< default}}
+{{!-- Página /formacion/. Se aplica sola a la página con slug "formacion". --}}
+{{#post}}
+<article class="article {{post_class}}">
+    <header class="article-header narrow">
+        <span class="kicker">Eduradar Formación</span>
+        <h1>{{title}}</h1>
+        {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+    </header>
+    <div class="gh-content narrow">
+        {{content}}
+    </div>
+</article>
+{{/post}}

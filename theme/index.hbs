@@ -1,0 +1,9 @@
+{{!< default}}
+{{!-- Listado genérico (colección /articulos/ y respaldo para cualquier listado) --}}
+<div>
+    <h1>{{#if @site.title}}{{@site.title}}{{/if}}</h1>
+    <div class="cards">
+        {{#foreach posts}}{{> post-card}}{{/foreach}}
+    </div>
+    {{pagination}}
+</div>

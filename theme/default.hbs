@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>{{meta_title}}</title>
+    {{!-- Base: Pico CSS v2 (MIT). Capa propia: tokens y componentes de Eduradar --}}
+    <link rel="stylesheet" href="{{asset "css/vendor/pico.min.css"}}">
+    <link rel="stylesheet" href="{{asset "css/eduradar.css"}}">
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+    {{> header}}
+    <main class="container">
+        {{{body}}}
+    </main>
+    {{> footer}}
+    {{ghost_foot}}
+</body>
+</html>

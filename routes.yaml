@@ -1,0 +1,32 @@
+routes:
+  /: home
+
+collections:
+  /newsletter/:
+    permalink: /newsletter/{slug}/
+    template: edicion
+    filter: primary_tag:edicion
+    data: tag.edicion
+  /abc/:
+    permalink: /abc/{slug}/
+    template: abc
+    filter: primary_tag:abc
+    data: tag.abc
+  /repositorio/:
+    permalink: /repositorio/{slug}/
+    template: repositorio
+    filter: primary_tag:repositorio
+    data: tag.repositorio
+  /talks/:
+    permalink: /talks/{slug}/
+    template: talks
+    filter: primary_tag:talks
+    data: tag.talks
+  /articulos/:
+    permalink: /articulos/{slug}/
+    template: index
+    filter: primary_tag:-[edicion,abc,repositorio,talks]
+
+taxonomies:
+  tag: /tema/{slug}/
+  author: /autor/{slug}/
